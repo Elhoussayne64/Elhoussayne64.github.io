@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinTab Suite — Visual Task View Tab Manager for Chrome &amp; Chromium</title>
+  <meta name="description" content="Windows 11 Task View for browser tabs with Smart Visual Categories, Workspaces, Sessions, Command Palette (Ctrl+K), and privacy-first local storage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elarmobo.com/wintab/">
+  <meta property="og:title" content="WinTab Suite — Visual Tab Manager for Chromium">
+  <meta property="og:description" content="Preview, search, organize into Smart Categories &amp; Workspaces, save Sessions, and navigate open tabs at keyboard speed.">
+  <meta property="og:image" content="https://elarmobo.com/wintab/assets/marquee-promo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon128.png" alt="WinTab icon">
+        <span>WinTab</span>
+        <span class="brand-tag">Suite v2.4.1</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#preview">Preview</a>
+        <a href="#features">Suite Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light</span>
+        </button>
+        <a class="icon-btn" href="mailto:support@elarmobo.com">Support</a>
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">Add to Chrome</a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Manifest V3 &bull; v2.4.1 Privacy Hardened</span>
+        </div>
+        <h1>
+          Windows 11 Task View,<br>
+          <span class="hero-gradient">Rebuilt for Your Browser Tabs.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Turn tab overload into an instant visual workspace. Preview live tab cards, group with Smart Visual Categories, switch Workspaces, save Sessions, and jump anywhere with <strong>Alt+W</strong> &amp; <strong>Ctrl+K</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn-primary btn-lg" href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">
+            Add to Chrome &mdash; Free
+          </a>
+          <a class="btn-secondary" href="#preview">
+            Try Interactive Demo
+          </a>
+        </div>
+
+        <div class="browser-strip" aria-label="Supported browsers">
+          <span>Works natively on</span>
+          <span class="browser-pill">Google Chrome</span>
+          <span class="browser-pill">Microsoft Edge</span>
+          <span class="browser-pill">Brave</span>
+          <span class="browser-pill">Opera</span>
+          <span class="browser-pill">Vivaldi</span>
+          <span class="browser-pill">Arc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Task View Showcase -->
+    <section class="showcase-section" id="preview">
+      <div class="container">
+        <div class="showcase-switcher" role="tablist" aria-label="Preview mode">
+          <button class="switch-pill active" id="mode-demo-btn" type="button" role="tab" aria-selected="true">Interactive Task View Demo</button>
+          <button class="switch-pill" id="mode-shot-btn" type="button" role="tab" aria-selected="false">Live Extension Screenshot</button>
+        </div>
+
+        <div class="taskview-stage">
+          <div class="stage-topbar">
+            <div class="stage-title-group">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <strong style="font-size:13.5px;">WinTab Task View</strong>
+            </div>
+
+            <div class="stage-search-wrap">
+              <span class="stage-search-icon" aria-hidden="true">🔍</span>
+              <input class="stage-search" id="demo-search" type="search" placeholder="Search open tabs by title or domain (/)" aria-label="Search demo tabs">
+            </div>
+
+            <div class="stage-controls">
+              <div class="scope-toggle" role="group" aria-label="Window scope">
+                <button class="scope-btn active" data-scope="all" type="button">All Windows</button>
+                <button class="scope-btn" data-scope="current" type="button">Current Window</button>
+              </div>
+              <button class="icon-btn" id="open-palette-demo" type="button" title="Preview Command Palette (Ctrl+K)">
+                <span>⌘ Palette</span>
+                <kbd>Ctrl+K</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div id="demo-view">
+            <div class="filter-bar">
+              <div class="filter-pills" id="demo-filters">
+                <button class="filter-pill active" data-filter="all" type="button">All Tabs</button>
+                <button class="filter-pill" data-filter="work" type="button">💼 Work</button>
+                <button class="filter-pill" data-filter="dev" type="button">💻 Dev</button>
+                <button class="filter-pill" data-filter="media" type="button">🎬 Media</button>
+                <button class="filter-pill" data-filter="audio" type="button">🔊 Audio</button>
+                <button class="filter-pill" data-filter="pinned" type="button">📌 Pinned</button>
+              </div>
+              <span class="demo-hint" id="demo-status">Click any card to focus &bull; Press Ctrl+K for Command Palette</span>
+            </div>
+
+            <div class="demo-grid-wrap" id="demo-grid-wrap"></div>
+          </div>
+
+          <div class="screenshot-panel hidden" id="shot-view">
+            <img src="assets/screenshot-1.png" alt="WinTab Visual Tab Manager Task View screenshot">
+          </div>
+
+          <div class="stage-footer">
+            <span>Tip: Inside Chrome, press <kbd>Alt</kbd> + <kbd>W</kbd> on any page to launch the real Shadow DOM overlay.</span>
+            <span id="demo-count-label">8 open tabs across 2 windows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suite Features Bento Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Complete Suite</span>
+          <h2>Six productivity tools in one lightweight extension</h2>
+          <p>Designed with Windows 11 Mica &amp; Liquid Glass aesthetics to keep you in flow across dozens of tabs and multiple browser windows.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card">
+            <div class="feature-icon">🪟</div>
+            <h3>Visual Task View</h3>
+            <p>Full-screen card grid with live tab previews, active tab highlights, favicons, audio indicators, and smooth 2D keyboard navigation.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon">🏷️</div>
+            <h3>Smart Visual Categories</h3>
+            <p>Organize tabs with color-coded category badges and Dock-style drag-and-drop grouping so related pages stay together effortlessly.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon">🗂️</div>
+            <h3>Local Workspaces</h3>
+            <p>Group tab collections by project or context and switch between Workspaces cleanly without losing track of what you were doing.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon">💾</div>
+            <h3>Sessions Manager</h3>
+            <p>Save snapshots of open windows and pinned tabs locally, then restore them into the current window or a fresh window with duplicate skipping.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Command Palette</h3>
+            <p>Press <strong>Ctrl+K</strong> anywhere to search commands, switch Workspaces, restore Sessions, clean duplicates, or jump straight to Settings.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon">🧹</div>
+            <h3>Multi-Window &amp; Duplicate Cleaner</h3>
+            <p>Toggle between Current Window and All Windows views anytime, and close duplicate tabs in one click while always preserving pinned and active tabs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcuts -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Keyboard First</span>
+          <h2>Built for speed without leaving the home row</h2>
+          <p>Every action in WinTab is reachable from your keyboard and customizable via Chrome Extension Shortcuts.</p>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Toggle WinTab Task View</span>
+            <span class="kbd-group"><kbd>Alt</kbd><kbd>W</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Open Command Palette</span>
+            <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">2D Grid Card Navigation</span>
+            <span class="kbd-group"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Activate Selected Tab</span>
+            <span class="kbd-group"><kbd>Enter</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Quick Jump Visible Tab</span>
+            <span class="kbd-group"><kbd>1</kbd>–<kbd>9</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Focus Instant Search</span>
+            <span class="kbd-group"><kbd>/</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Pin / Unpin Focused Tab</span>
+            <span class="kbd-group"><kbd>P</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Mute / Unmute Focused Tab</span>
+            <span class="kbd-group"><kbd>M</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Close Focused Tab</span>
+            <span class="kbd-group"><kbd>Del</kbd> / <kbd>W</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">All Windows / Current Window</span>
+            <span class="kbd-group"><kbd>A</kbd> / <kbd>C</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Cycle Cards Forward / Back</span>
+            <span class="kbd-group"><kbd>Tab</kbd></span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Clear Search or Close Overlay</span>
+            <span class="kbd-group"><kbd>Esc</kbd></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy-First Architecture -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner">
+          <span class="emerald-pill">🛡️ Privacy-First Architecture</span>
+          <h2 style="margin:14px 0 8px; font-size:clamp(24px,3.2vw,32px);">Your tabs stay on your device. Period.</h2>
+          <p style="margin:0; color:var(--text-secondary); max-width:740px;">
+            WinTab stores previews, categories, workspaces, and sessions strictly in local browser storage (<code>chrome.storage.local</code>). It never reads page contents, form inputs, cookies, or authentication tokens.
+          </p>
+
+          <div class="privacy-grid">
+            <div class="privacy-pillar">
+              <h3>🔒 Zero Page Inspection</h3>
+              <p>Only tab metadata (title, URL, favicon, pin/audio state) and local preview snapshots are used to render your Task View.</p>
+            </div>
+            <div class="privacy-pillar">
+              <h3>🎛️ Analytics OFF by Default</h3>
+              <p>Optional feature counts are strictly opt-in. Zero identifiers or network requests are created unless you enable them in Settings.</p>
+            </div>
+            <div class="privacy-pillar">
+              <h3>⚡ Instant Revocation</h3>
+              <p>Person profiles and GeoIP enrichment are disabled (<code>$geoip_disable: true</code>). Turning analytics off deletes the random ID immediately.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn-secondary" style="height:40px; font-size:13.5px;" href="./privacy.html">Read Full Privacy Policy &rarr;</a>
+            <a class="icon-btn" style="height:40px;" href="mailto:support@elarmobo.com">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Does WinTab work on protected pages like chrome://settings or new tabs?</span>
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes. On standard websites WinTab opens an instant in-page Shadow DOM overlay. When you trigger <strong>Alt+W</strong> or click the toolbar icon on protected browser pages (such as <code>chrome://</code> or Web Store pages), WinTab automatically opens its full standalone Task View page instead.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Why does WinTab ask for broad host permissions (&lt;all_urls&gt;)?</span>
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Two local-only reasons: rendering the Task View overlay directly over any webpage you are viewing, and capturing local JPEG preview thumbnails via <code>chrome.tabs.captureVisibleTab</code> as you browse. Previews are stored locally in your browser and never uploaded anywhere.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Are my tab URLs or page titles ever sent to PostHog?</span>
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Never. First, analytics are disabled by default. Even if you opt in, WinTab enforces a strict allowlist and sanitizer that blocks any URL, title, search query, tab ID, or window ID — sending only high-level feature counts like <code>extension_opened</code> or <code>workspace_switched</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Will Clean Duplicates close my pinned or active tabs?</span>
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                No. WinTab normalizes URLs safely, never closes pinned tabs, and always preserves the active or most recently used copy of a tab.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Can I customize the Alt+W and Ctrl+K keyboard shortcuts?</span>
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes. Open WinTab Settings and click <strong>Configure Shortcuts</strong> (or visit <code>chrome://extensions/shortcuts</code>) to bind any shortcut combination you prefer.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to tame your browser tabs?</h2>
+          <p>Install WinTab Suite from the Chrome Web Store in seconds — free, fast, and built with Manifest V3.</p>
+          <div class="hero-ctas" style="margin-bottom:0;">
+            <a class="btn-primary btn-lg" href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">
+              Install WinTab v2.4.1
+            </a>
+            <a class="btn-secondary" href="mailto:support@elarmobo.com">
+              Support &amp; Feedback
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="assets/icon128.png" alt="" style="width:22px; height:22px; border-radius:5px;">
+        <span>WinTab &mdash; Visual Tab Manager Suite &bull; v2.4.1</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://elarmobo.com/" target="_blank" rel="noopener">elarmobo.com</a>
+        <a href="mailto:support@elarmobo.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Command Palette Demo Modal -->
+  <div class="palette-backdrop hidden" id="palette-modal" role="dialog" aria-modal="true" aria-label="WinTab Command Palette preview">
+    <div class="palette-modal">
+      <div class="palette-input-row">
+        <span aria-hidden="true">⌘</span>
+        <input class="palette-input" id="palette-input" type="text" placeholder="Type a command, workspace, or session..." aria-label="Command palette search">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": "2.4.1",
+  "minimumVersion": "2.0.0",
+  "releaseDate": "2026-12-13",
+  "critical": false,
+  "summary": "WinTab v2.4.1 delivers privacy hardening (GeoIP disabled, stricter resource isolation) and more reliable Command Palette analytics alongside Smart Visual Categories, Workspaces, and Sessions.",
+  "releaseNotes": [
+    "Privacy hardening: disabled GeoIP enrichment ($geoip_disable) and removed modules/*.js from web_accessible_resources",
+    "Improved Command Palette analytics reliability and aligned Privacy Policy metadata disclosures",
+    "Optional, opt-in-only Usage Analytics in Settings (disabled by default)",
+    "Added in-extension Privacy Policy page and instant analytics revocation controls",
+    "Smart Visual Categories with Dock-style drag-and-drop and color-coded tab cards",
+    "Local-first Workspaces, Save & Restore Sessions, and Command Palette (Ctrl+K)"
+  ],
+  "updateUrl": "https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio"
+}

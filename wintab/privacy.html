@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — WinTab Visual Tab Manager</title>
+  <meta name="description" content="Official Privacy Policy for WinTab - Visual Tab Manager Chrome extension (v2.4.1).">
+  <link rel="icon" type="image/png" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon128.png" alt="WinTab icon">
+        <span>WinTab</span>
+        <span class="brand-tag">Suite v2.4.1</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="./#preview">Preview</a>
+        <a href="./#features">Suite Features</a>
+        <a href="./#shortcuts">Shortcuts</a>
+        <a href="./privacy.html" class="active">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light</span>
+        </button>
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">Add to Chrome</a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container privacy-page-wrap">
+    <div class="privacy-doc-header">
+      <span class="emerald-pill">🛡️ Last Updated: December 2026 &bull; v2.4.1</span>
+      <h1>Privacy Policy for WinTab &mdash; Visual Tab Manager</h1>
+      <p style="color:var(--text-secondary); margin:0;">
+        WinTab (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the extension&rdquo;) is committed to protecting your privacy. This policy explains exactly what data stays local on your device and how optional opt-in analytics behave.
+      </p>
+    </div>
+
+    <section class="doc-card">
+      <h2>1. Single Purpose</h2>
+      <p>
+        WinTab is a browser productivity extension designed solely to provide a visual Task View overview, smart visual categories, local workspaces, session management, command palette, and keyboard navigation for open browser tabs.
+      </p>
+    </section>
+
+    <section class="doc-card">
+      <h2>2. Data Collection and Usage</h2>
+      <p><strong>Core Extension Data (Local Only):</strong></p>
+      <ul>
+        <li><strong>Local Device Storage:</strong> Tab preview snapshots, themes, Categories, Workspaces, saved Sessions (URLs, titles, and pinned states only &mdash; never page contents or authentication tokens), shortcut adoption state, and preferences are stored strictly locally on your device using <code>chrome.storage.local</code>.</li>
+        <li><strong>Read-Only Update Manifest Check:</strong> WinTab periodically fetches a static, data-only JSON release manifest (<code>update-manifest.json</code>) to notify you when a new version is available on the Chrome Web Store. No personal data, tab URLs, or telemetry are sent.</li>
+      </ul>
+
+      <p style="margin-top:16px;"><strong>Optional Opt-In Product Analytics (OFF by Default):</strong></p>
+      <ul>
+        <li><strong>Explicit Consent Required:</strong> Usage analytics are <strong>disabled by default</strong>. Zero analytics events or identifiers are created or transmitted unless you explicitly enable <strong>Usage Analytics</strong> in WinTab Settings.</li>
+        <li><strong>What Is Collected (Only When Opted In):</strong> High-level feature interaction events (<code>extension_opened</code>, <code>tab_search_used</code>, <code>tab_switched</code>, <code>multi_window_used</code>, <code>workspace_created</code>, <code>workspace_switched</code>, <code>keyboard_shortcut_used</code>, <code>session_restored</code>, <code>settings_opened</code>) along with minimal metadata (<code>app_version</code>, <code>event_source</code>, <code>feature_name</code>, <code>scope_mode</code>, <code>restore_target</code>, <code>shortcut_command</code>, and a randomly generated installation UUID).</li>
+        <li><strong>What Is NEVER Collected:</strong> WinTab <strong>never</strong> collects or transmits visited URLs, page titles, domain names, search queries, tab IDs, window IDs, page contents, clipboard contents, cookies, authentication tokens, email addresses, or Google/Microsoft account identities.</li>
+        <li><strong>IP Address &amp; Transport Disclosure:</strong> When Usage Analytics are enabled, events are transmitted over HTTPS to <strong>PostHog</strong> (<code>https://us.i.posthog.com/capture/</code>, US region) with PostHog person-profile creation and GeoIP enrichment disabled (<code>$process_person_profile: false</code>, <code>$geoip_disable: true</code>). While WinTab does not include any personally identifiable fields in the payload, standard HTTP/TLS network transport means PostHog and underlying network infrastructure may receive your client IP address at the network layer unless IP discarding is enabled in PostHog project settings.</li>
+        <li><strong>Instant Revocation:</strong> You may disable Usage Analytics at any time in WinTab Settings. Revoking consent immediately stops all future event transmission, aborts in-flight requests, and deletes the locally stored random installation identifier.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card">
+      <h2>3. Browser Permissions Usage</h2>
+      <p>WinTab requests only the minimal permissions necessary to perform its core functions:</p>
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>tabs</code></td>
+            <td>Required to query open tab titles, domains, favicons, audio states, and activate, pin, mute, save, or close tabs.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>Required to display the Task View overlay on the currently active tab.</td>
+          </tr>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Required to save your chosen theme, Categories, Workspaces, Sessions, update check cache, analytics consent state, and tab previews locally on your device.</td>
+          </tr>
+          <tr>
+            <td><code>scripting</code></td>
+            <td>Required to inject the isolated Task View overlay into standard web pages.</td>
+          </tr>
+          <tr>
+            <td><code>alarms</code></td>
+            <td>Required to schedule periodic background update checks cleanly in Manifest V3 without keeping the service worker active.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;all_urls&gt;</code></td>
+            <td>Required to capture local visual preview snapshots via <code>chrome.tabs.captureVisibleTab</code> and inject the Task View overlay. Previews stay strictly local and are never uploaded.</td>
+          </tr>
+          <tr>
+            <td><code>https://us.i.posthog.com/*</code></td>
+            <td>Required solely to transmit opt-in anonymous feature-usage events to the PostHog US ingestion API when explicitly enabled by the user in Settings.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-card">
+      <h2>4. Third-Party Services &amp; Contact</h2>
+      <ul>
+        <li><strong>PostHog (Optional, Opt-In Only):</strong> Used exclusively for anonymous feature-usage analytics when explicitly enabled by the user in WinTab Settings (<code>https://us.i.posthog.com</code>). WinTab does not sell user data or integrate any advertising SDKs.</li>
+        <li><strong>Contact &amp; Support:</strong> If you have questions or feedback regarding this Privacy Policy, please email <a href="mailto:support@elarmobo.com" style="color:var(--accent-light); text-decoration:underline;">support@elarmobo.com</a> or reach out via the Chrome Web Store Support tab.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>WinTab &mdash; Visual Tab Manager Suite &bull; Privacy Policy</span>
+      <div class="footer-links">
+        <a href="./">Suite Home</a>
+        <a href="https://chromewebstore.google.com/detail/cifddnbbdgggmmhgpdpeafjbegcmcmio" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="https://elarmobo.com/" target="_blank" rel="noopener">elarmobo.com</a>
+        <a href="mailto:support@elarmobo.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
